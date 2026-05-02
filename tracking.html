@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tracking pengiriman bahan ajar UT - lacak Nomor Delivery Order pengiriman SITTA." />
+  <title>Tracking Pengiriman - SITTA</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tracking">
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Navigasi utama">
+      <div class="user-area">
+        <span class="user-name" id="nav-username">User</span>
+        <button class="btn-logout" id="nav-logout" type="button">Logout</button>
+      </div>
+      <a class="brand" href="dashboard.html">
+        <span class="brand-badge">SITTA</span>
+        <span>Universitas Terbuka</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+        <li><a href="tracking.html" class="active">Tracking Pengiriman</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle">Laporan &#9662;</a>
+          <div class="dropdown-content">
+            <a href="dashboard.html#section-monitoring">Monitoring Progress DO Bahan Ajar</a>
+            <a href="dashboard.html#section-rekap">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="dashboard.html#section-histori">Histori Transaksi Bahan Ajar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="card" aria-labelledby="trk-title">
+      <h2 class="card-title" id="trk-title">Tracking Pengiriman Bahan Ajar</h2>
+      <p class="card-subtitle">Masukkan Nomor Delivery Order untuk melihat status dan perjalanan paket.</p>
+
+      <form id="form-tracking" novalidate>
+        <div class="form-row" style="grid-template-columns: 1fr auto;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="input-do">Nomor Delivery Order</label>
+            <input type="text" id="input-do" class="form-control" placeholder="Contoh: 2023001234" inputmode="numeric" autocomplete="off" />
+            <div class="form-error" id="err-do" role="alert"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0; align-self:end;">
+            <label style="visibility:hidden;">Cari</label>
+            <button type="submit" class="btn btn-accent">Cari</button>
+          </div>
+        </div>
+      </form>
+
+      <p class="text-muted mt-3 mb-0">Contoh nomor DO: <code>2023001234</code>, <code>2023005678</code>, <code>2023009999</code></p>
+    </section>
+
+    <!-- Hasil tracking -->
+    <section class="tracking-result" id="tracking-result" aria-live="polite">
+      <div class="tracking-summary">
+        <div>
+          <h3 id="trk-nama">-</h3>
+          <div class="do" id="trk-do">No. DO: -</div>
+        </div>
+        <div class="when" id="trk-when">Tanggal Kirim: -</div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Detail Pengiriman</h3>
+        <div class="detail-grid">
+          <div>
+            <div class="label">Status</div>
+            <div class="value">
+              <span id="trk-status-badge" class="badge primary">-</span>
+              <span id="trk-status" class="hidden">-</span>
+            </div>
+            <div class="progress" aria-label="Progress pengiriman">
+              <div class="progress-fill" id="trk-progress" style="width:0%;">0%</div>
+            </div>
+          </div>
+          <div>
+            <div class="label">Ekspedisi</div>
+            <div class="value" id="trk-eks">-</div>
+          </div>
+          <div>
+            <div class="label">Kode Paket</div>
+            <div class="value" id="trk-paket">-</div>
+          </div>
+          <div>
+            <div class="label">Total Pembayaran</div>
+            <div class="value" id="trk-total">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Perjalanan Paket</h3>
+        <p class="card-subtitle">Riwayat status pengiriman, terbaru di atas.</p>
+        <ul class="timeline" id="trk-timeline" aria-label="Timeline perjalanan paket"></ul>
+      </div>
+    </section>
+
+    <p class="app-footer">&copy; 2025 Universitas Terbuka &middot; SITTA</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

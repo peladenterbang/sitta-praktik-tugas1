@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard SITTA - Sistem Informasi Tiras dan Transaksi Bahan Ajar Universitas Terbuka." />
+  <title>Dashboard - SITTA Universitas Terbuka</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard">
+  <!-- ============================ Navbar ============================ -->
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Navigasi utama">
+      <div class="user-area">
+        <span class="user-name" id="nav-username">User</span>
+        <button class="btn-logout" id="nav-logout" type="button">Logout</button>
+      </div>
+      <a class="brand" href="dashboard.html">
+        <span class="brand-badge">SITTA</span>
+        <span>Universitas Terbuka</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+        <li><a href="tracking.html">Tracking Pengiriman</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle">Laporan &#9662;</a>
+          <div class="dropdown-content">
+            <a href="dashboard.html#section-monitoring">Monitoring Progress DO Bahan Ajar</a>
+            <a href="dashboard.html#section-rekap">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="dashboard.html#section-histori">Histori Transaksi Bahan Ajar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============================ Konten ============================ -->
+  <main class="page-wrap">
+    <!-- Greeting -->
+    <section class="greeting-card" aria-labelledby="greeting-title">
+      <div>
+        <h1 id="greeting-title"><span id="greeting-text">Selamat Datang</span>, <span id="greeting-name">User</span></h1>
+        <p>Dashboard Aplikasi SITTA &middot; <span id="greeting-date"></span></p>
+      </div>
+    </section>
+
+    <!-- Akses cepat -->
+    <section class="card" aria-labelledby="quick-title">
+      <h2 class="card-title" id="quick-title">Akses Cepat</h2>
+      <div class="grid cols-3">
+        <a href="stok.html" class="card quick-link">
+          <h3 class="card-title">Informasi Bahan Ajar</h3>
+          <p class="text-muted mb-0">Lihat dan kelola stok bahan ajar (BMP) yang tersedia di tiap UPBJJ.</p>
+        </a>
+        <a href="tracking.html" class="card quick-link">
+          <h3 class="card-title">Tracking Pengiriman</h3>
+          <p class="text-muted mb-0">Pantau perjalanan paket bahan ajar berdasarkan Nomor Delivery Order.</p>
+        </a>
+        <a href="#section-monitoring" class="card quick-link">
+          <h3 class="card-title">Laporan &amp; Histori</h3>
+          <p class="text-muted mb-0">Monitoring progress DO, rekap bahan ajar, dan histori transaksi.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Monitoring Progress DO -->
+    <section class="card" id="section-monitoring" aria-labelledby="mon-title">
+      <h2 class="card-title" id="mon-title">Monitoring Progress DO Bahan Ajar</h2>
+      <p class="card-subtitle">Status pengiriman setiap Delivery Order beserta progres penerimaan oleh UPBJJ.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No. DO</th>
+              <th>UPBJJ</th>
+              <th>Total</th>
+              <th>Dikirim</th>
+              <th>Diterima</th>
+              <th style="min-width:200px;">Progress</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-monitoring"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Rekap Bahan Ajar -->
+    <section class="card" id="section-rekap" aria-labelledby="rekap-title">
+      <h2 class="card-title" id="rekap-title">Rekap Bahan Ajar</h2>
+      <p class="card-subtitle">Rekap penjualan dan stok tersisa bahan ajar.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Kode Barang</th>
+              <th>Nama Barang</th>
+              <th>Terjual</th>
+              <th>Sisa Stok</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-rekap"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Histori Transaksi -->
+    <section class="card" id="section-histori" aria-labelledby="hist-title">
+      <h2 class="card-title" id="hist-title">Histori Transaksi Bahan Ajar</h2>
+      <p class="card-subtitle">Riwayat transaksi pemesanan bahan ajar oleh UPBJJ.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>No. DO</th>
+              <th>UPBJJ</th>
+              <th>Jumlah</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-histori"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="app-footer">&copy; 2025 Universitas Terbuka &middot; SITTA &middot; Tugas Praktik 1 STSI4209</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

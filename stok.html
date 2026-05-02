@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Informasi Stok Bahan Ajar - SITTA Universitas Terbuka." />
+  <title>Informasi Bahan Ajar - SITTA</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="stok">
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Navigasi utama">
+      <div class="user-area">
+        <span class="user-name" id="nav-username">User</span>
+        <button class="btn-logout" id="nav-logout" type="button">Logout</button>
+      </div>
+      <a class="brand" href="dashboard.html">
+        <span class="brand-badge">SITTA</span>
+        <span>Universitas Terbuka</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="stok.html" class="active">Informasi Bahan Ajar</a></li>
+        <li><a href="tracking.html">Tracking Pengiriman</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle">Laporan &#9662;</a>
+          <div class="dropdown-content">
+            <a href="dashboard.html#section-monitoring">Monitoring Progress DO Bahan Ajar</a>
+            <a href="dashboard.html#section-rekap">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="dashboard.html#section-histori">Histori Transaksi Bahan Ajar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Tampilan kartu (peragaan) -->
+    <section class="card" aria-labelledby="peragaan-title">
+      <div class="flex-row">
+        <h2 class="card-title" id="peragaan-title">Peragaan Data Bahan Ajar</h2>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-accent" id="btn-buka-tambah">+ Tambah Stok Baru</button>
+      </div>
+      <p class="card-subtitle">Data dirender secara dinamis dari <code>dataBahanAjar</code> di <code>js/data.js</code> menggunakan JavaScript DOM.</p>
+      <div id="book-grid" class="book-grid"></div>
+    </section>
+
+    <!-- Tabel detail -->
+    <section class="card" aria-labelledby="tabel-title">
+      <h2 class="card-title" id="tabel-title">Tabel Detail Stok Bahan Ajar</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Kode Lokasi</th>
+              <th>Kode Barang</th>
+              <th>Nama Barang</th>
+              <th>Jenis</th>
+              <th>Edisi</th>
+              <th>Stok</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-stok"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="app-footer">&copy; 2025 Universitas Terbuka &middot; SITTA</p>
+  </main>
+
+  <!-- Modal Tambah Stok -->
+  <div class="modal" id="modal-tambah-stok" role="dialog" aria-labelledby="title-tambah" aria-modal="true">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <h3 id="title-tambah">Tambah Baris Stok Baru</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-tambah-stok" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="form-tambah-stok" novalidate>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="in-kode-lokasi">Kode Lokasi</label>
+              <input type="text" id="in-kode-lokasi" class="form-control" placeholder="cth: 0JKT01" />
+              <div class="form-error" id="err-kode-lokasi" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="in-kode-barang">Kode Barang</label>
+              <input type="text" id="in-kode-barang" class="form-control" placeholder="cth: ESPA4123" />
+              <div class="form-error" id="err-kode-barang" role="alert"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="in-nama-barang">Nama Barang</label>
+            <input type="text" id="in-nama-barang" class="form-control" placeholder="cth: Pengantar Ekonomi Mikro" />
+            <div class="form-error" id="err-nama-barang" role="alert"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="in-jenis">Jenis Barang</label>
+              <select id="in-jenis" class="form-control">
+                <option value="">-- Pilih Jenis --</option>
+                <option value="BMP">BMP</option>
+                <option value="Modul">Modul</option>
+                <option value="Suplemen">Suplemen</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div class="form-error" id="err-jenis" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="in-edisi">Edisi</label>
+              <input type="number" id="in-edisi" class="form-control" placeholder="cth: 2" min="1" />
+              <div class="form-error" id="err-edisi" role="alert"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="in-stok">Jumlah Stok</label>
+            <input type="number" id="in-stok" class="form-control" placeholder="cth: 250" min="0" />
+            <div class="form-error" id="err-stok" role="alert"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-tambah-stok">Batal</button>
+          <button type="submit" class="btn btn-accent">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+body {
+  font-family: "Times New Roman", Times, serif;
+  background: #c0c0c0;
+  color: #000;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+a            { color: #0000ee; }
+a:visited    { color: #551a8b; }
+a:hover      { color: #ff0000; }
+
+h1, h2, h3   { font-family: "Times New Roman", Times, serif; margin: 0 0 8px; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; }
+
+/* ----- Container (full width) ----- */
+.page-wrap {
+  width: auto;
+  margin: 0;
+  background: #ffffff;
+  padding: 12px;
+}
+
+/* ----- Navbar ----- */
+.navbar {
+  background: #000080;
+  color: #ffffff;
+}
+.navbar-inner {
+  width: auto;
+  margin: 0;
+  padding: 6px 10px;
+}
+.brand {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  display: block;
+  clear: left;
+}
+.brand:hover, .brand:visited { color: #ffffff; text-decoration: none; }
+.brand-badge {
+  background: #ffff00;
+  color: #000080;
+  padding: 2px 6px;
+  font-weight: bold;
+  border: 1px solid #000;
+}
+.nav-menu {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  background: #d4d0c8;
+}
+.nav-menu li {
+  display: inline-block;
+}
+.nav-menu a {
+  display: inline-block;
+  padding: 4px 10px;
+  color: #000;
+  text-decoration: none;
+}
+.nav-menu a:hover { background: #000080; color: #ffff00; }
+.nav-menu a.active { background: #808080; color: #fff; font-weight: bold; }
+
+/* dropdown */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #d4d0c8;
+  min-width: 220px;
+  z-index: 100;
+}
+.dropdown-content a { display: block; padding: 4px 10px; }
+.dropdown.open .dropdown-content { display: block; }
+.dropdown-toggle { cursor: pointer; }
+
+.navbar-inner::after { content: ""; display: table; clear: both; }
+.user-area {
+  float: right;
+  clear: right;
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.user-area .user-name { color: #ffff00; margin-right: 8px; }
+.nav-menu { clear: both; }
+
+/* ----- Tombol ----- */
+.btn, .btn-accent, .btn-outline, .btn-danger, .btn-logout {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  padding: 2px 10px;
+  cursor: pointer;
+  /* gunakan default browser button look */
+}
+.btn-block { display: block; width: 100%; padding: 4px; margin-top: 6px; }
+.btn-sm    { font-size: 12px; padding: 1px 6px; }
+
+/* ----- Card / panel ----- */
+.card {
+  background: #ffffff;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.card-title    { color: #000080; padding-bottom: 4px; margin-bottom: 8px; }
+.card-subtitle { font-size: 13px; color: #404040; margin: 0 0 8px; }
+
+.grid > * { margin-bottom: 8px; }
+.grid.cols-3, .grid.cols-4 { display: block; }
+
+/* greeting */
+.greeting-card {
+  background: #ffffe0;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.greeting-card h1 { color: #000080; }
+.greeting-card p  { margin: 0; }
+
+/* quick links */
+.quick-link {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  background: #f0f0f0;
+  padding: 8px;
+  margin-bottom: 6px;
+}
+.quick-link:hover  { background: #ffffe0; }
+.quick-link .card-title { margin: 0 0 4px; padding: 0; }
+
+/* ----- Form ----- */
+.form-group { margin-bottom: 8px; }
+.form-group label { display: block; font-weight: bold; margin-bottom: 2px; }
+.form-control {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  padding: 2px 4px;
+  border: 1px solid #808080;
+  background: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-error { color: #ff0000; font-size: 12px; min-height: 1em; }
+.form-row { /* dibiarkan stack, gaya jadul */ }
+.input-icon .form-control { padding-left: 4px; }
+.input-icon .icon { display: none; }
+
+/* ----- Tabel ----- */
+.table-wrap { overflow-x: auto; }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #000;
+}
+.table th, .table td {
+  border: 1px solid #808080;
+  padding: 4px 6px;
+  text-align: left;
+  font-size: 13px;
+}
+.table thead th {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* badge (sederhana) */
+.badge          { display: inline-block; padding: 0 6px; border: 1px solid #000; background: #ffffff; font-size: 12px; }
+.badge.success  { background: #c0ffc0; }
+.badge.warning  { background: #ffffc0; }
+.badge.danger   { background: #ffc0c0; }
+.badge.info     { background: #c0e0ff; }
+.badge.primary  { background: #d0d0ff; }
+
+/* ----- Login (full page) ----- */
+.login-bg {
+  background: #000080;
+  min-height: 100vh;
+  padding: 20px;
+}
+.login-card {
+  width: auto;
+  background: #c0c0c0;
+  padding: 16px;
+}
+.login-logo { text-align: center; margin-bottom: 8px; }
+.login-logo .logo-circle {
+  display: inline-block;
+  background: #ffff00;
+  color: #000080;
+  border: 2px solid #000;
+  padding: 6px 14px;
+  font-weight: bold;
+  font-size: 20px;
+}
+.login-card h1 { text-align: center; color: #000080; margin: 6px 0; }
+.login-card p.lead { text-align: center; font-size: 13px; margin: 0 0 12px; }
+.login-actions { margin-top: 6px; font-size: 13px; }
+.login-actions a { margin-right: 12px; cursor: pointer; }
+.login-footer { text-align: center; font-size: 12px; margin-top: 10px; color: #404040; }
+
+/* ----- Modal ----- */
+.modal {
+  display: none;
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+}
+.modal.show { display: block; }
+.modal-box {
+  width: auto;
+  margin: 60px 40px;
+  background: #c0c0c0;
+}
+.modal-header {
+  background: #000080;
+  color: #ffffff;
+  padding: 4px 8px;
+  font-weight: bold;
+}
+.modal-header h3 { color: #ffffff; margin: 0; display: inline-block; }
+.modal-close {
+  float: right;
+  background: #c0c0c0;
+  color: #000;
+  border: 1px solid #000;
+  padding: 0 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.modal-body { padding: 10px; background: #ffffff; }
+.modal-footer { padding: 6px 10px; text-align: right; background: #c0c0c0; }
+.modal-footer .btn { margin-left: 4px; }
+
+/* ----- Halaman Stok (kartu buku) ----- */
+.book-grid    { /* layout sederhana, mengalir natural */ }
+.book-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 180px;
+  margin: 0 6px 10px 0;
+  background: #ffffff;
+  padding: 4px;
+}
+.book-cover {
+  width: 100%;
+  height: 140px;
+  background: #e0e0e0;
+  text-align: center;
+  overflow: hidden;
+}
+.book-cover img { width: 100%; height: 100%; object-fit: cover; }
+.book-info { padding: 4px 2px; font-size: 13px; }
+.book-info .kode { color: #404040; font-size: 11px; }
+.book-info .nama { font-weight: bold; color: #000080; margin: 2px 0; }
+.book-info .meta { font-size: 12px; color: #404040; }
+.book-info .stok-line { margin-top: 4px; }
+.book-info .stok-num { font-weight: bold; }
+
+/* ----- Halaman Tracking ----- */
+.tracking-result { display: none; margin-top: 10px; }
+.tracking-result.show { display: block; }
+.tracking-summary {
+  background: #000080;
+  color: #ffffff;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.tracking-summary h3 { color: #ffff00; margin: 0; }
+.tracking-summary .do { font-size: 13px; }
+.tracking-summary .when { font-size: 12px; }
+
+.detail-grid { /* layout sederhana */ }
+.detail-grid > div { margin-bottom: 4px; }
+.detail-grid .label { color: #404040; font-size: 12px; }
+.detail-grid .value { font-weight: bold; }
+
+/* progress bar (jadul) */
+.progress {
+  width: 100%;
+  height: 16px;
+  background: #ffffff;
+  border: 1px solid #000;
+  margin: 4px 0;
+}
+.progress-fill {
+  height: 100%;
+  background: #000080;
+  color: #ffff00;
+  font-size: 11px;
+  text-align: center;
+  line-height: 16px;
+  font-weight: bold;
+}
+
+/* timeline */
+.timeline { list-style: square; padding-left: 20px; margin: 6px 0; }
+.timeline li { margin-bottom: 4px; }
+.timeline .tl-time { color: #404040; font-size: 12px; }
+.timeline .tl-msg  { font-size: 13px; }
+
+/* utility */
+.text-muted   { color: #404040; }
+.text-center  { text-align: center; }
+.mt-0 { margin-top: 0; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mb-0 { margin-bottom: 0; }
+.mb-2 { margin-bottom: 8px; }
+.flex-row     { /* tampil natural */ }
+.spacer       { display: none; }
+.hidden       { display: none; }
+
+.app-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #404040;
+  padding-top: 6px;
+  margin-top: 10px;
+}
